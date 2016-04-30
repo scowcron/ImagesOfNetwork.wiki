@@ -47,12 +47,14 @@ directory=/path/to/code/or/configuration
 command=/path/to/venv/bin/imagesof_bot.py
 ```
 
-or more concrete, where all the configuration lives at the code root, and my virtualenv is named `venv-imagesof` (and my name is `foo` apparently:
+or more concrete, where all the configuration lives at the code root, and my virtualenv is named `venv-imagesof` (and my name is `foo` apparently):
 ```
 [program:imagesof_bot]
 directory=/home/foo/code/ImagesOfNetwork
 command=/home/foo/code/ImagesOfNetwor/venv-imagesof/bin/imagesof_bot.py
 ```
+
+Special bonus, it works with `python setup.py develop` as well as `install`
 
 # Other Note
 
