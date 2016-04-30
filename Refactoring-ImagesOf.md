@@ -32,6 +32,10 @@ $ source venv/bin/activate
 
 While you're inside the virtualenv, the it's name is displayed in parentheses in your prompt. If you run `python` now, it'll be the python you've set up the virtualenv with, not the system default. This is important, because as noted earlier, a lot of scripts start with `#!/usr/bin/env python`, and now we know we're using the right python. Also, as long as you are inside your virtualenv, the scripts and entry points installed by setup.py (`copy_wiki_pages.py`, etc) will be available in your $PATH, but when you deactivate your virtualenv (simply issue the command `deactivate`), they're no longer available.
 
+### Developing
+
+Instead of using `setup.py install`, we can use `setup.py develop`. This just symlinks some things instead of copying the files into place. That way, when you make changes to the source, you don't have to reinstall or anything, just re-run the programs.
+
 # Running a virtualenv with supervisord
 
 It looks like there are various ways of setting up supervisord to play nicely with virtualenv.
