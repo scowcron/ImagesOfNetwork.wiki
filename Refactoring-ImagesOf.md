@@ -1,5 +1,3 @@
-This document is WIP quality.
-
 # The Vision
 
 As it sits right now, this is just a little collection of scripts that runs the ImagesOfNetwork on reddit. They do the job, but they're very fragile. There's no central location for configuration, it depends on various configuration files and settings defined ad-hoc within the source code. If you decide to switch hosts at some point, I suspect it'll be painful to get everything set back up. My initial goal is clean up the source, package the python, and make the installation repeatable.
