@@ -51,3 +51,6 @@ command=/path/to/venv/bin/imagesof_bot.py
 ...
 ```
 
+# Other Note
+
+This first PR, I've realized that I can refactor so that it won't break any of your configuration by simply skipping the move to scripts/. However, I'd also like to change scripts to entry_points at some point, and that would make the same changes as this does necessary. It does delay making breaking changes for the time being though.
