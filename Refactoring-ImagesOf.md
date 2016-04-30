@@ -42,13 +42,16 @@ It looks like there are various ways of setting up supervisord to play nicely wi
 The most straightforward way I can see is to adjust your path to the installed executable. You'll set your working directoy to where it was, then just use `/path/to/venv/bin/imagesof_bot.py` and that will use the right python and the virtual environment. It should look something like
 
 ```
-[supervisord]
-directory=/path/to/code/or/configuration
-...
-
 [program:imagesof_bot]
+directory=/path/to/code/or/configuration
 command=/path/to/venv/bin/imagesof_bot.py
-...
+```
+
+or more concrete, where all the configuration lives at the code root, and my virtualenv is named `venv-imagesof` (and my name is `foo` apparently:
+```
+[program:imagesof_bot]
+directory=/home/foo/code/ImagesOfNetwork
+command=/home/foo/code/ImagesOfNetwor/venv-imagesof/bin/imagesof_bot.py
 ```
 
 # Other Note
