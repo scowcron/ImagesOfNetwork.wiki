@@ -56,6 +56,18 @@ command=/home/foo/code/ImagesOfNetwor/venv-imagesof/bin/imagesof_bot.py
 
 Special bonus, it works with `python setup.py develop` as well as `install`
 
+If there is more than one program that needs to be run out of the virtualenv, you could even do something like
+```
+[group:imagesof]
+programs=imagesof_bot,subreddit_setup_and_copy
+directory=/home/foo/code/ImagesOfNetwork
+user=foo
+...
+[program:imagesof_bot]
+command=/home/foo/code/ImagesOfNetwork/venv-imagesof/bin/images_of_bot.py
+[program:subreddit_setup_and_copy]
+command=/home/foo/code/ImagesOfNetwork/venv-imagesof/bin/subreddit_setup_and_copy.py
+```
 # Other Note
 
 This first PR, I've realized that I can refactor so that it won't break any of your configuration by simply skipping the move to scripts/. However, I'd also like to change scripts to entry_points at some point, and that would make the same changes as this does necessary. It does delay making breaking changes for the time being though.
