@@ -8,11 +8,11 @@ The first PR creates a `setup.py` which will install the scripts as they are. It
 
 The next step is to pull configuration out, either into a configuration file, most likely [configparser](https://docs.python.org/3/library/configparser.html) style, or maybe more straightforward, into a `images_of.settings` module.
 
-Now, we have an `images_of` module to work with, we can consolidate common functionality, like OAuth, into it. A simple example of something we could do is to extend the `praw.Reddit` class to automatically auth us from our settings.
+Now, we have an `images_of` module to work with, we can consolidate common functionality. A simple example of something we could do is to extend the `praw.Reddit` class to automatically auth us from our settings.
 
 # Working with virtualenv
 
-A common paradigm in writing python scripts is to have a shebang line that looks like `/usr/bin/env python`. There are two good ways to specify which python version to use: 1) call as `python2 script.py` or `python3 script.py`, or 2) Use a virtualenv.
+A common paradigm in writing python scripts is to have a shebang line that looks like `#!/usr/bin/env python`. There are two good ways to specify which python version to use: 1) call as `python2 script.py` or `python3 script.py`, or 2) Use a virtualenv.
 
 The virtualenv option is especially nice for development because it won't clutter up your system's python installation, and you can be certain you've only installed the modules you asked for - if something's missing from your configuration, you'll find out real quick. You can activate and deactivate it at will, and you can start over whenever you need to. It's pretty straight forward to use.
 
@@ -35,4 +35,17 @@ While you're inside the virtualenv, the it's name is displayed in parentheses in
 # Running a virtualenv with supervisord
 
 It looks like there are various ways of setting up supervisord to play nicely with virtualenv.
-[This stack overflow post](http://stackoverflow.com/questions/15202760/how-to-use-virtualenvwrapper-in-supervisor) has a few solutions, or you (or I) could set up a wrapper script to source the virtualenv prior to executing the script. TODO come back to this.
+[This stack overflow post](http://stackoverflow.com/questions/15202760/how-to-use-virtualenvwrapper-in-supervisor) has a few solutions, or you (or I) could set up a wrapper script to source the virtualenv prior to executing the script.
+
+The most straightforward way I can see is to adjust your path to the installed executable. You'll set your working directoy to where it was, then just use `/path/to/venv/bin/imagesof_bot.py` and that will use the right python and the virtual environment. It should look something like
+
+```
+[supervisord]
+directory=/path/to/code/or/configuration
+...
+
+[program:imagesof_bot]
+command=/path/to/venv/bin/imagesof_bot.py
+...
+```
+
